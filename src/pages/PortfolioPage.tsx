@@ -6,7 +6,7 @@ import { Photo } from '../components/Photo';
 import { SampleNote } from '../components/SampleNote';
 import { VideoCard } from '../components/VideoCard';
 import { VideoModal } from '../components/VideoModal';
-import { categories, videos } from '../data/content';
+import { categories, concepts, videos } from '../data/content';
 import type { VideoItem } from '../types';
 
 export const PortfolioPage: React.FC = () => {
@@ -26,7 +26,7 @@ export const PortfolioPage: React.FC = () => {
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-dark">
               Creator-led videos for beauty, fashion, tech and home brands, made for TikTok, Meta and YouTube.
             </p>
-            <SampleNote className="mt-4">Sample work, shown to preview the style.</SampleNote>
+            <SampleNote className="mt-4">Sample photos, shown to preview the style.</SampleNote>
           </div>
           <div aria-hidden="true" className="wall-stage h-[260px] overflow-hidden lg:h-[600px]">
             <div className="wall-3d grid grid-cols-3 gap-4">
@@ -45,7 +45,25 @@ export const PortfolioPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="pb-20 md:pb-28">
+      <section className="section overflow-clip">
+        <div className="container-page">
+          <h2 className="h-section max-w-2xl">Concepts we made ourselves</h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted">
+            Five 15-second ad ideas, start to finish. The products are drawn, and none of these are client work.
+          </p>
+          <div className="snap-row rise-3d mt-10 sm:grid-cols-3 lg:grid-cols-5">
+            {concepts.map(v => (
+              <VideoCard key={v.id} item={v} onOpen={setSelected} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-cream-line pb-20 pt-16 md:pb-28">
+        <div className="container-page mb-4">
+          <h2 className="h-section max-w-2xl">Styles we can film</h2>
+          <SampleNote className="mt-3">Sample work, shown to preview the style.</SampleNote>
+        </div>
         <div className="sticky top-[72px] z-20 bg-cream py-4">
           <div className="container-page no-scrollbar flex gap-2 overflow-x-auto py-1" role="group" aria-label="Filter by category">
             {categories.map(c => (

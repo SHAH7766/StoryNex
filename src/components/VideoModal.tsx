@@ -23,7 +23,8 @@ export const VideoModal: React.FC<VideoModalProps> = ({ item, onClose }) => {
     ['Made for', item.platform],
     ['Format', item.format],
     ['Length', item.duration],
-    ['Filmed in', item.location],
+    ...(item.location ? [['Filmed in', item.location]] : []),
+    ...(item.concept ? [['Made as', 'Our own concept, not client work']] : []),
   ];
 
   return (
@@ -43,9 +44,9 @@ export const VideoModal: React.FC<VideoModalProps> = ({ item, onClose }) => {
         >
           <X size={20} />
         </button>
-        <div className="relative aspect-square bg-ink md:aspect-[9/16]">
+        <div className={`relative bg-ink md:aspect-[9/16] md:h-auto ${item.video ? 'h-[62dvh]' : 'aspect-square'}`}>
           {item.video ? (
-            <video src={item.video} poster={item.image} controls autoPlay playsInline className="h-full w-full object-cover" />
+            <video src={item.video} poster={item.image} controls autoPlay playsInline aria-label={item.title} className="absolute inset-0 h-full w-full object-contain" />
           ) : (
             <Clip image={item.image} captions={item.captions} live />
           )}

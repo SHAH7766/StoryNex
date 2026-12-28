@@ -7,7 +7,8 @@ export interface VideoItem {
   format: string;
   platform: string;
   creator: string;
-  location: string;
+  /** Left out for concepts, which are not filmed anywhere. */
+  location?: string;
   duration: string;
   image: string;
   /** Path to a real video file, e.g. '/videos/serum.mp4'. Without it, the still image is shown. */
@@ -15,6 +16,8 @@ export interface VideoItem {
   /** Three short lines shown over the clip, like captions on a social video. */
   captions: [string, string, string];
   description: string;
+  /** Made by Storynex to show an idea, not for a client. */
+  concept?: boolean;
 }
 
 export interface Creator {

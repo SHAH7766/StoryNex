@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Photo } from './Photo';
 
 interface ClipProps {
@@ -14,9 +14,24 @@ interface ClipProps {
 
 /** Plays the real video when there is one, otherwise an animated photo with captions. Fills its parent. */
 export const Clip: React.FC<ClipProps> = ({ image, captions, video, alt, live, captionAt = 'bottom-[9%]' }) => {
+  const player = useRef<HTMLVideoElement>(null);
+
+  // Touch screens have no hover, so there the video plays while it is on screen.
+  useEffect(() => {
+    const el = player.current;
+    if (!el || live || !matchMedia('(hover: none) and (prefers-reduced-motion: no-preference)').matches) return;
+    const seen = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? void el.play().catch(() => undefined) : el.pause()),
+      { threshold: 0.7 }
+    );
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [video, live]);
+
   if (video) {
     return (
       <video
+        ref={player}
         src={video}
         poster={image}
         aria-label={alt}

@@ -16,6 +16,10 @@ npm run dev
 - **Text, prices, FAQs, and portfolio:** `src/data/content.ts`
 - **Images, and how they are cropped:** `src/data/images.ts`
 
+### Concept videos
+
+The portfolio's "Concepts we made ourselves" section comes from `concepts` in `src/data/content.ts`. Each one has a video and a cover image in `public/videos/`.
+
 ### Add a real video
 
 1. Put the file in `public/videos/`, for example `public/videos/serum.mp4`.
