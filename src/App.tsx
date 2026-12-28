@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-do
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppLink } from './components/WhatsAppLink';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { PageHero } from './components/PageHero';
 import { HomePage } from './pages/HomePage';
 import { PortfolioPage } from './pages/PortfolioPage';
@@ -53,6 +54,11 @@ const NotFound: React.FC = () => (
   </PageHero>
 );
 
+/** A crash on one page clears when the visitor moves to another. */
+const PageBoundary: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <ErrorBoundary key={useLocation().pathname}>{children}</ErrorBoundary>
+);
+
 export function App() {
   return (
     <BrowserRouter>
@@ -60,6 +66,7 @@ export function App() {
       <div className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">
+          <PageBoundary>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
@@ -69,6 +76,7 @@ export function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </PageBoundary>
         </main>
         <Footer />
         <MobileCta />

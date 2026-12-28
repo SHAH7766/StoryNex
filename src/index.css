@@ -214,3 +214,19 @@ dialog::backdrop {
     animation-play-state: paused !important;
   }
 }
+
+/* Placeholder shown while a photo is loading. */
+@keyframes photo-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.photo-loading {
+  background: #d9d6c8;
+  animation: photo-pulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-loading {
+    animation: none;
+  }
+}

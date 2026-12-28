@@ -35,7 +35,7 @@ export const PortfolioPage: React.FC = () => {
                 return (
                   <div key={col} className="wall-column self-start">
                     {[...column, ...column].map((v, i) => (
-                      <Photo key={i} src={v.image} eager className="mb-4 aspect-[9/14] w-full rounded-card" />
+                      <Photo key={i} src={v.image} eager sizes="(min-width: 1024px) 320px, 50vw" className="mb-4 aspect-[9/14] w-full rounded-card" />
                     ))}
                   </div>
                 );
@@ -65,6 +65,14 @@ export const PortfolioPage: React.FC = () => {
         </div>
 
         <div className="container-page mt-6 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
+          {shown.length === 0 && (
+            <div role="status" className="flex flex-col items-start justify-center gap-4">
+              <p className="text-lg font-semibold">No videos here yet.</p>
+              <button type="button" onClick={() => setFilter('all')} className="btn btn-line">
+                See all videos
+              </button>
+            </div>
+          )}
           {shown.map(v => (
             <VideoCard key={v.id} item={v} onOpen={setSelected} />
           ))}

@@ -55,6 +55,8 @@ export const ContactPage: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...form, package: chosen?.name, _subject: subject, _gotcha: trap }),
+        // Don't leave people waiting on a stuck connection.
+        signal: AbortSignal.timeout(15_000),
       });
       setStatus(res.ok ? 'sent' : 'failed');
     } catch {

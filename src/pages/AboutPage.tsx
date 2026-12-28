@@ -13,7 +13,7 @@ const values = [
 export const AboutPage: React.FC = () => (
   <>
     <section className="relative flex min-h-[min(78vh,640px)] items-end text-white">
-      <Photo src={images.production} eager alt="A creator filming a makeup video under a ring light" className="absolute inset-0" />
+      <Photo src={images.production} eager sizes="100vw" alt="A creator filming a makeup video under a ring light" className="absolute inset-0" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
       <div className="container-page relative pb-12 pt-40 md:pb-16">
         <h1 className="max-w-4xl text-5xl leading-[1.02] md:text-7xl">
