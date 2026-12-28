@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { framing } from '../data/images';
+import { framing, srcSets } from '../data/images';
 
 interface PhotoProps {
   src: string;
@@ -11,21 +11,13 @@ interface PhotoProps {
 }
 
 const CARD_SIZES = '(min-width: 1024px) 420px, (min-width: 768px) 50vw, 78vw';
-const WIDTHS = [320, 480, 800];
-
-/** Google-hosted photos can be requested at any width, and as WebP. Other files are used as they are. */
-const srcSetFor = (src: string) =>
-  /^https:\/\/lh3\.googleusercontent\.com\/.+=w\d+$/.test(src)
-    ? WIDTHS.map(w => `${src.replace(/=w\d+$/, `=w${w}-rw`)} ${w}w`).join(', ')
-    : undefined;
-
 /** Fills its box with a photo, using the framing set in src/data/images.ts. */
 export const Photo: React.FC<PhotoProps> = ({ src, alt = '', className = '', eager, sizes = CARD_SIZES }) => {
   // Remembers which photo has finished, so a changed src shows the loading state again.
   const [settled, setSettled] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const f = framing[src];
-  const srcSet = srcSetFor(src);
+  const srcSet = srcSets[src];
 
   return (
     <span className={`block overflow-hidden ${settled === src ? 'bg-cream-deep' : 'photo-loading'} ${className}`}>
