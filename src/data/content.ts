@@ -292,19 +292,6 @@ export const packages: PricingTier[] = [
   },
 ];
 
-export const testimonials = [
-  {
-    quote: "Storynex's creators delivered natural, high-converting hooks that outperformed our expensive studio shoots within 48 hours of going live on Meta Advantage+.",
-    role: 'DTC skincare founder',
-    place: 'London, UK',
-  },
-  {
-    quote: "The difference is they don't just find creators, they write hooks that actually stop thumbs. Our creative fatigue dropped by over 40% after shifting our monthly batch to Storynex.",
-    role: 'Ecommerce growth director',
-    place: 'New York, US',
-  },
-];
-
 export const faqs = [
   { q: 'How long does it take?', a: 'Standard projects take 10 to 14 days from brief to final files. Performance batches get priority turnaround of 7 to 10 days.' },
   { q: 'Do you use AI avatars?', a: 'No. Our policy is real creators only, with no deepfakes and no synthetic presenters.' },

@@ -11,7 +11,7 @@ import { ServiceCards } from '../components/ServiceCards';
 import { StoryReel } from '../components/StoryReel';
 import { VideoCard } from '../components/VideoCard';
 import { VideoModal } from '../components/VideoModal';
-import { platforms, steps, testimonials, videos } from '../data/content';
+import { platforms, steps, videos } from '../data/content';
 import type { VideoItem } from '../types';
 
 export const HomePage: React.FC = () => {
@@ -136,21 +136,6 @@ export const HomePage: React.FC = () => {
             <h2 className="h-section max-w-2xl">Prices you can see before you email us</h2>
           </div>
           <PricingCards />
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="section bg-ink text-white">
-        <div className="container-page grid gap-12 md:grid-cols-2 md:gap-16">
-          {testimonials.map(t => (
-            <figure key={t.role} className="flex flex-col justify-between gap-6">
-              <blockquote className="font-display text-2xl font-semibold leading-snug md:text-3xl">“{t.quote}”</blockquote>
-              <figcaption>
-                <span className="block font-bold text-lime">{t.role}</span>
-                <span className="text-muted-dark">{t.place}</span>
-              </figcaption>
-            </figure>
-          ))}
         </div>
       </section>
 
