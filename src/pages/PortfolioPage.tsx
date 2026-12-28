@@ -28,8 +28,8 @@ export const PortfolioPage: React.FC = () => {
             </p>
             <SampleNote className="mt-4">Sample work, shown to preview the style.</SampleNote>
           </div>
-          <div aria-hidden="true" className="h-[240px] overflow-hidden lg:h-[560px]">
-            <div className="grid -translate-y-10 rotate-[5deg] scale-110 grid-cols-3 gap-4">
+          <div aria-hidden="true" className="wall-stage h-[260px] overflow-hidden lg:h-[600px]">
+            <div className="wall-3d grid grid-cols-3 gap-4">
               {[0, 1, 2].map(col => {
                 const column = videos.filter((_, i) => i % 3 === col);
                 return (

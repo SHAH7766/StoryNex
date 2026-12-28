@@ -59,16 +59,16 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Work */}
-      <section className="section overflow-hidden">
+      <section className="section overflow-clip">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <h2 className="h-section max-w-2xl">Made to feel like your feed</h2>
+            <h2 className="rise-3d h-section max-w-2xl">Made to feel like your feed</h2>
             <Link to="/portfolio" className="inline-flex items-center gap-2 font-bold underline underline-offset-4 hover:no-underline">
               See all the work <ArrowRight size={18} />
             </Link>
           </div>
         </div>
-        <div className="thin-scrollbar mt-10 flex snap-x scroll-px-[max(1.25rem,calc((100%-1216px)/2))] gap-5 overflow-x-auto px-[max(1.25rem,calc((100%-1216px)/2))] pb-6 md:scroll-px-[max(2rem,calc((100%-1216px)/2))] md:px-[max(2rem,calc((100%-1216px)/2))]">
+        <div className="thin-scrollbar rise-3d mt-6 flex snap-x scroll-px-[max(1.25rem,calc((100%-1216px)/2))] gap-5 overflow-x-auto pt-4 px-[max(1.25rem,calc((100%-1216px)/2))] pb-6 md:scroll-px-[max(2rem,calc((100%-1216px)/2))] md:px-[max(2rem,calc((100%-1216px)/2))]">
           {videos.slice(3, 10).map(v => (
             <div key={v.id} className="w-[64vw] max-w-[272px] shrink-0 snap-start">
               <VideoCard item={v} onOpen={setSelected} />
@@ -84,7 +84,7 @@ export const HomePage: React.FC = () => {
       <section className="section bg-ink text-white">
         <div className="container-page">
           <div className="mb-12 max-w-2xl">
-            <h2 className="h-section">What happens in 30 seconds</h2>
+            <h2 className="rise-3d h-section">What happens in 30 seconds</h2>
             <p className="mt-4 text-lg text-muted-dark">
               Natural doesn’t mean unplanned. Tap through the parts of a video to see what each one is there to do.
             </p>
@@ -97,7 +97,7 @@ export const HomePage: React.FC = () => {
       <section className="section">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <h2 className="h-section max-w-2xl">One team, from the script to the final cut</h2>
+            <h2 className="rise-3d h-section max-w-2xl">One team, from the script to the final cut</h2>
             <Link to="/services" className="inline-flex items-center gap-2 font-bold underline underline-offset-4 hover:no-underline">
               Compare services <ArrowRight size={18} />
             </Link>
@@ -114,9 +114,9 @@ export const HomePage: React.FC = () => {
       <section className="section bg-cream-deep">
         <div className="container-page">
           <div>
-            <h2 className="h-section max-w-2xl">Brief to finished ads in two weeks</h2>
+            <h2 className="rise-3d h-section max-w-2xl">Brief to finished ads in two weeks</h2>
           </div>
-          <ol className="mt-12 grid gap-8 md:grid-cols-5 md:gap-5">
+          <ol className="rise-3d mt-12 grid gap-8 md:grid-cols-5 md:gap-5">
             {steps.map(s => (
               <li key={s.title} className="relative border-l-2 border-ink pl-6 md:border-l-0 md:border-t-2 md:pl-0 md:pt-6">
                 <span className="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-ink bg-lime md:-top-[9px] md:left-0" />
@@ -133,7 +133,7 @@ export const HomePage: React.FC = () => {
       <section className="section">
         <div className="container-page">
           <div className="mb-12">
-            <h2 className="h-section max-w-2xl">Prices you can see before you email us</h2>
+            <h2 className="rise-3d h-section max-w-2xl">Prices you can see before you email us</h2>
           </div>
           <PricingCards />
         </div>

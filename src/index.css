@@ -198,6 +198,153 @@ dialog::backdrop {
   background: rgb(10 11 7 / 0.85);
 }
 
+/* 3D. Everything below is plain CSS transforms, so there is no 3D library to download. */
+
+/* Hero phones */
+.stage {
+  perspective: 1100px;
+}
+.stage-lean,
+.phone,
+.tilt {
+  transform-style: preserve-3d;
+}
+@keyframes sway {
+  from {
+    rotate: y -7deg;
+  }
+  to {
+    rotate: y 7deg;
+  }
+}
+.stage-lean {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s ease-out;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+.phone {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.9s;
+}
+.phone-slice {
+  position: absolute;
+  inset: -6px;
+  border-radius: 2.1rem;
+  background: #2c2e24;
+}
+.phone-slice:last-of-type {
+  background: #161711;
+}
+
+/* Solid icons */
+.solid {
+  display: inline-block;
+  perspective: 700px;
+}
+@keyframes solid-spin {
+  from {
+    transform: translateY(-6px) rotateX(-14deg) rotateY(-50deg);
+  }
+  50% {
+    transform: translateY(8px) rotateX(12deg) rotateY(50deg);
+  }
+  to {
+    transform: translateY(-6px) rotateX(-14deg) rotateY(-50deg);
+  }
+}
+.solid-spin {
+  position: relative;
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: rotateX(-12deg) rotateY(-32deg);
+  transform-style: preserve-3d;
+  animation: solid-spin 9s ease-in-out infinite;
+}
+.solid-spin svg {
+  position: absolute;
+  inset: 0;
+}
+
+/* Cards that lean toward the mouse */
+.tilt-area {
+  perspective: 900px;
+}
+.tilt {
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.4), transparent 55%);
+  transition: opacity 0.25s;
+}
+.tilt-area:hover .tilt-glare {
+  opacity: 1;
+}
+
+/* Five-sided photo block that turns to the chosen part */
+.prism {
+  --w: 200px;
+  --r: calc(var(--w) * 0.7);
+  width: var(--w);
+  aspect-ratio: 9 / 14;
+  perspective: 1000px;
+}
+@media (min-width: 768px) {
+  .prism {
+    --w: 230px;
+  }
+}
+.prism-turn {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.prism-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  backface-visibility: hidden;
+}
+
+/* Portfolio wall, laid back like a tabletop */
+.wall-stage {
+  perspective: 1100px;
+}
+.wall-3d {
+  transform: translateY(-12%) rotateX(28deg) rotateY(-20deg) rotateZ(9deg) scale(1.12);
+}
+
+/* Swings content up into place as it scrolls into view. Browsers without scroll animations show it in place. */
+@keyframes rise-3d {
+  from {
+    opacity: 0.15;
+    transform: perspective(1100px) translateY(60px) rotateX(30deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) translateY(0) rotateX(0deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise-3d {
+      transform-origin: 50% 100%;
+      animation: rise-3d linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -207,8 +354,18 @@ dialog::backdrop {
   .wall-column,
   .clip-camera,
   .swap-in,
+  .stage-lean,
+  .solid-spin,
   dialog[open] {
     animation: none;
+  }
+  .phone,
+  .prism-turn {
+    transition: none;
+  }
+  .tilt,
+  .stage-lean {
+    transform: none;
   }
   .clip-caption {
     animation-play-state: paused !important;

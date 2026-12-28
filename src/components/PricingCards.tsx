@@ -1,14 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
+import { Tilt } from './Tilt';
 import { packages } from '../data/content';
 
 export const PricingCards: React.FC = () => (
-  <div className="snap-row sm:gap-5 lg:grid-cols-3">
+  <div className="snap-row rise-3d sm:gap-5 lg:grid-cols-3">
     {packages.map(p => (
+      <Tilt key={p.id} max={7}>
       <div
-        key={p.id}
-        className={`flex flex-col rounded-card p-7 md:p-8 ${
+        className={`flex h-full flex-col rounded-card p-7 md:p-8 ${
           p.featured ? 'bg-ink text-white' : 'border border-cream-line bg-white'
         }`}
       >
@@ -30,6 +31,7 @@ export const PricingCards: React.FC = () => (
           {p.cta}
         </Link>
       </div>
+      </Tilt>
     ))}
   </div>
 );

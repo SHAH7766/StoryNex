@@ -17,9 +17,15 @@ export const AdAnatomy: React.FC = () => {
 
   return (
     <div>
-      <div className="grid items-center gap-8 md:grid-cols-[240px_1fr] md:gap-14">
-        <div key={part.name} className="swap-in">
-          <Photo src={part.image} className="aspect-[4/3] w-full rounded-card md:aspect-[9/14]" />
+      <div className="grid items-center gap-8 md:grid-cols-[320px_1fr] md:gap-14">
+        <div aria-hidden="true" className="prism mx-auto">
+          <div className="prism-turn" style={{ transform: `translateZ(calc(var(--r) * -1)) rotateY(${active * -72}deg)` }}>
+            {parts.map((p, i) => (
+              <div key={p.name} className="prism-face" style={{ transform: `rotateY(${i * 72}deg) translateZ(var(--r))` }}>
+                <Photo src={p.image} className="h-full w-full" />
+              </div>
+            ))}
+          </div>
         </div>
         <div aria-live="polite" className="md:min-h-[300px]">
           <div key={part.name} className="swap-in">
