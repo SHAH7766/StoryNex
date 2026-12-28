@@ -1,34 +1,44 @@
+export type Category = 'beauty' | 'tech' | 'fashion' | 'lifestyle' | 'home';
+
 export interface VideoItem {
   id: string;
   title: string;
-  category: string;
+  category: Category;
+  format: string;
+  platform: string;
   creator: string;
   location: string;
   duration: string;
-  aspectRatio: string;
-  platform: string;
-  imageUrl: string;
-  metrics?: string;
-  description?: string;
+  image: string;
+  /** Path to a real video file, e.g. '/videos/serum.mp4'. Without it, the still image is shown. */
+  video?: string;
+  /** Three short lines shown over the clip, like captions on a social video. */
+  captions: [string, string, string];
+  description: string;
+}
+
+export interface Creator {
+  handle: string;
+  location: string;
+  specialties: string[];
+  image: string;
+  captions: [string, string, string];
 }
 
 export interface ServiceItem {
-  id: string;
-  number: string;
   title: string;
-  subtitle: string;
   description: string;
-  features: string[];
-  icon: string;
+  deliverable: string;
+  image: string;
 }
 
 export interface PricingTier {
-  id: string;
+  id: 'starter' | 'campaign' | 'performance';
   name: string;
-  badge?: string;
   price: string;
-  subtitle: string;
+  unit: string;
   description: string;
   features: string[];
-  popular?: boolean;
+  cta: string;
+  featured?: boolean;
 }
